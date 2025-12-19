@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"  // BURASI DÜZELTİLDİ (sonuna -js eklendi)
+  // output satırını sildik, varsayılan yere (node_modules) kursun ki import kolay olsun.
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Author {
+  id    Int    @id @default(autoincrement())
+  name  String
+  books Book[]
+}
+
+model Book {
+  id       Int    @id @default(autoincrement())
+  title    String
+  authorId Int   
+  author   Author @relation(fields: [authorId], references: [id])
+}

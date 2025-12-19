@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: graphql-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: bookdb
+    ports:
+      - '5442:5432'  # <-- BURAYI DEĞİŞTİRDİK (Sol taraf bilgisayarın, sağ taraf Docker'ın portu)
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
